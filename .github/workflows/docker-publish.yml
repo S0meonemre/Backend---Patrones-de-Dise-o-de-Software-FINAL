@@ -1,4 +1,5 @@
 name: Backend - Build and publish Docker image
+run-name: Build Docker image for backend
 
 on:
   push:
