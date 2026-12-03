@@ -84,13 +84,14 @@ export function createApp({ pool }) {
     next();
   });
 
-  app.get(
-    "/api/salud",
-    asyncHandler(async (_req, res) => {
-      await pool.query("SELECT 1");
-      res.json({ estado: "ok", servicio: "techsolutions-api", hora: new Date().toISOString() });
-    }),
-  );
+  const salud = asyncHandler(async (_req, res) => {
+    await pool.query("SELECT 1");
+    res.json({ estado: "ok", servicio: "techsolutions-api", hora: new Date().toISOString() });
+  });
+
+  app.get("/api/salud", salud);
+  // Alias para los health checks del proveedor (Bunny, Docker, etc.).
+  app.get("/health", salud);
 
   // -------------------------------------------------------------------------
   // Autenticación
