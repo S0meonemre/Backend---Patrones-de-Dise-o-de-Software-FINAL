@@ -1,0 +1,25 @@
+{
+  "name": "techsolutions-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de TechSolutions: capa de integración entre PostgreSQL y el frontend Python.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "demo:db": "node scripts/pglite-server.js",
+    "test": "node --test --test-concurrency=1 tests/api.test.js tests/patterns.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1"
+  }
+}
